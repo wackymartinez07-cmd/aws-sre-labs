@@ -1,0 +1,16 @@
+{
+  "before": [
+    {"stream": "api-a", "service": "api", "status": 200, "request_id": "before-1"},
+    {"stream": "api-b", "service": "api", "status": 200, "request_id": "before-2"}
+  ],
+  "incident": [
+    {"stream": "api-a", "service": "api", "status": 200, "request_id": "incident-ok"},
+    {"stream": "api-a", "service": "api", "status": 503, "request_id": "request-503"},
+    {"stream": "api-b", "service": "api", "status": 502, "request_id": "request-502"},
+    {"stream": "api-b", "service": "worker", "status": 500, "request_id": "worker-500"}
+  ],
+  "after": [
+    {"stream": "api-a", "service": "api", "status": 200, "request_id": "after-1"},
+    {"stream": "api-b", "service": "worker", "status": 200, "request_id": "after-2"}
+  ]
+}

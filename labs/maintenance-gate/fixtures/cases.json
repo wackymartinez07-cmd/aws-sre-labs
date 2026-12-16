@@ -1,0 +1,17 @@
+{
+  "healthy": [{"name": "approved", "input": {"approved": true, "active_alarms": 0}, "result": "PROCEED"}],
+  "incident": [
+    {"name": "alarm", "input": {"approved": true, "active_alarms": 1}, "error": "ChangeBlocked"},
+    {"name": "denied", "input": {"approved": false, "active_alarms": 0}, "error": "ChangeBlocked"},
+    {"name": "approval_missing", "input": {"active_alarms": 0}, "error": "ChangeBlocked"},
+    {"name": "approval_malformed", "input": {"approved": "true", "active_alarms": 0}, "error": "ChangeBlocked"},
+    {"name": "alarm_missing", "input": {"approved": true}, "error": "InvalidSignal"},
+    {"name": "alarm_null", "input": {"approved": true, "active_alarms": null}, "error": "InvalidSignal"},
+    {"name": "alarm_string", "input": {"approved": true, "active_alarms": "0"}, "error": "InvalidSignal"},
+    {"name": "alarm_boolean", "input": {"approved": true, "active_alarms": false}, "error": "InvalidSignal"},
+    {"name": "alarm_negative", "input": {"approved": true, "active_alarms": -1}, "error": "InvalidSignal"},
+    {"name": "alarm_fraction_below_one", "input": {"approved": true, "active_alarms": 0.5}, "error": "InvalidSignal"},
+    {"name": "alarm_fraction_above_one", "input": {"approved": true, "active_alarms": 1.5}, "error": "InvalidSignal"},
+    {"name": "recovered", "input": {"approved": true, "active_alarms": 0}, "result": "PROCEED"}
+  ]
+}

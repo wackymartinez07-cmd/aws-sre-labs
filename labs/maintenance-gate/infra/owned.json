@@ -1,0 +1,4 @@
+[
+  "aws_iam_role.lab",
+  "aws_sfn_state_machine.lab"
+]

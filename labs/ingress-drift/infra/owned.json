@@ -1,0 +1,4 @@
+[
+  "aws_vpc.lab",
+  "aws_security_group.lab"
+]

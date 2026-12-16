@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Who opened port 8443?",
+    "output": "local.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "components": [
+    {
+      "id": "caller",
+      "type": "frontend",
+      "label": "Change operator",
+      "sublabel": "Python drill"
+    },
+    {
+      "id": "service",
+      "type": "cloud",
+      "label": "EC2 API",
+      "sublabel": "Floci AWS · 4566"
+    },
+    {
+      "id": "fault",
+      "type": "security",
+      "label": "Public CIDR",
+      "sublabel": "Extra 8443 rule"
+    },
+    {
+      "id": "recovery",
+      "type": "backend",
+      "label": "Saved correction",
+      "sublabel": "Private 8443 only"
+    },
+    {
+      "id": "base",
+      "type": "database",
+      "label": "VPC and group",
+      "sublabel": "OpenTofu foundation"
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "from": "caller",
+      "to": "service",
+      "label": "Authorize rule",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-2",
+      "from": "service",
+      "to": "fault",
+      "label": "Read both CIDRs",
+      "variant": "security"
+    },
+    {
+      "id": "edge-3",
+      "from": "fault",
+      "to": "recovery",
+      "label": "Apply SG update",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-4",
+      "from": "base",
+      "to": "service",
+      "label": "Provision",
+      "variant": "default"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Rootless pod · shared loopback",
+      "wraps": [
+        "caller",
+        "service",
+        "fault",
+        "recovery",
+        "base"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What must hold",
+      "items": [
+        "Keep TCP 8443 from 10.20.0.0/16."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "How to verify",
+      "items": [
+        "The group update must not replace the VPC or the group."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Scope",
+      "items": [
+        "The local API runs in memory. Teardown removes the pod and its data."
+      ]
+    }
+  ]
+}

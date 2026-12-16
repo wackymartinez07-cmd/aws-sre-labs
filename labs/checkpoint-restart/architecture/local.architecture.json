@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Replay after a consumer crash",
+    "output": "local.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "components": [
+    {
+      "id": "caller",
+      "type": "frontend",
+      "label": "Stream consumer",
+      "sublabel": "Python drill"
+    },
+    {
+      "id": "service",
+      "type": "cloud",
+      "label": "Kinesis",
+      "sublabel": "Floci AWS · 4566"
+    },
+    {
+      "id": "fault",
+      "type": "security",
+      "label": "Missing checkpoint",
+      "sublabel": "Write 2 committed"
+    },
+    {
+      "id": "recovery",
+      "type": "backend",
+      "label": "SQLite sink",
+      "sublabel": "Unique sequence"
+    },
+    {
+      "id": "base",
+      "type": "database",
+      "label": "One shard",
+      "sublabel": "OpenTofu foundation"
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "from": "caller",
+      "to": "service",
+      "label": "Read partition",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-2",
+      "from": "service",
+      "to": "fault",
+      "label": "Crash on write 2",
+      "variant": "security"
+    },
+    {
+      "id": "edge-3",
+      "from": "fault",
+      "to": "recovery",
+      "label": "Replay after 1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-4",
+      "from": "base",
+      "to": "service",
+      "label": "Provision",
+      "variant": "default"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Rootless pod · shared loopback",
+      "wraps": [
+        "caller",
+        "service",
+        "fault",
+        "recovery",
+        "base"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What must hold",
+      "items": [
+        "A shard and sequence can contribute to the sink only once."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "How to verify",
+      "items": [
+        "Check three rows, a sum of 10 and a cursor at the third sequence."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Scope",
+      "items": [
+        "The local API runs in memory. Teardown removes the pod and its data."
+      ]
+    }
+  ]
+}

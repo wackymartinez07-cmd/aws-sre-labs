@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  },
+  "meta": {
+    "title": "Which secret can the consumer use?",
+    "output": "local.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "components": [
+    {
+      "id": "caller",
+      "type": "frontend",
+      "label": "Rotation worker",
+      "sublabel": "Python drill"
+    },
+    {
+      "id": "service",
+      "type": "cloud",
+      "label": "Secrets Manager",
+      "sublabel": "Floci AWS · 4566"
+    },
+    {
+      "id": "fault",
+      "type": "security",
+      "label": "Bad candidate",
+      "sublabel": "Probe fails"
+    },
+    {
+      "id": "recovery",
+      "type": "backend",
+      "label": "Consumer probe",
+      "sublabel": "Move label back"
+    },
+    {
+      "id": "base",
+      "type": "database",
+      "label": "Secret metadata",
+      "sublabel": "OpenTofu foundation"
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-1",
+      "from": "caller",
+      "to": "service",
+      "label": "Stage pending",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-2",
+      "from": "service",
+      "to": "fault",
+      "label": "Test candidate",
+      "variant": "security"
+    },
+    {
+      "id": "edge-3",
+      "from": "fault",
+      "to": "recovery",
+      "label": "Restore current",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-4",
+      "from": "base",
+      "to": "service",
+      "label": "Provision",
+      "variant": "default"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Rootless pod · shared loopback",
+      "wraps": [
+        "caller",
+        "service",
+        "fault",
+        "recovery",
+        "base"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What must hold",
+      "items": [
+        "The current version must keep working when the candidate fails."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "How to verify",
+      "items": [
+        "Check version IDs without printing secret values."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Scope",
+      "items": [
+        "The local API runs in memory. Teardown removes the pod and its data."
+      ]
+    }
+  ]
+}
